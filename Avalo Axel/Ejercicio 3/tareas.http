@@ -1,0 +1,57 @@
+### Crear tarea (OK)
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Estudiar Express",
+  "completada": false
+}
+
+### Crear tarea con nombre repetido (-> 409)
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Estudiar Express",
+  "completada": true
+}
+
+### Crear otra tarea
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Hacer TP1",
+  "completada": true
+}
+
+### Listar todas
+GET http://localhost:3000/tareas
+
+### Filtrar completadas = true
+GET http://localhost:3000/tareas?completada=true
+
+### Filtrar sin completar
+GET http://localhost:3000/tareas?completada=false
+
+### Obtener por id
+GET http://localhost:3000/tareas/1
+
+### Actualizar: marcar completada
+PUT http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "completada": true
+}
+
+### Actualizar: cambiar nombre (valida duplicados)
+PUT http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "nombre": "Estudiar Node y Express"
+}
+
+### Eliminar por id
+DELETE http://localhost:3000/tareas/2
