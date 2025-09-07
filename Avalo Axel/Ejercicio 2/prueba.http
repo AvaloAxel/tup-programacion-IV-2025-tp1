@@ -1,0 +1,56 @@
+### Crear alumno (OK)
+
+@url = http://localhost:3000/
+POST http://localhost:3000/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Juan Perez",
+  "notas": [7, 8, 9]
+}
+
+### Crear alumno (nombre repetido -> 409)
+POST http://localhost:3000/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Juan Perez",
+  "notas": [6, 6, 6]
+}
+
+### Crear otra alumna
+POST http://localhost:3000/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Ana Gomez",
+  "notas": [5, 6, 4]
+}
+
+### Listar todos (incluye promedio y condición)
+GET http://localhost:3000/alumnos
+
+### Obtener por id = 1
+GET http://localhost:3000/alumnos/1
+
+### Obtener por nombre (opcional)
+GET http://localhost:3000/alumnos/por-nombre/Ana%20Gomez
+
+### Actualizar notas de id=2
+PUT http://localhost:3000/alumnos/2
+Content-Type: application/json
+
+{
+  "notas": [8, 8, 9]
+}
+
+### Cambiar nombre (verifica duplicados)
+PUT http://localhost:3000/alumnos/2
+Content-Type: application/json
+
+{
+  "nombre": "Juan Perez"
+}
+
+### Eliminar id=1
+DELETE http://localhost:3000/alumnos/1
